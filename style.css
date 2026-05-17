@@ -1,0 +1,180 @@
+:root {
+    /* Color Palette - Netflix Cinematic Theme */
+    --bg-deep: #141414;
+    --bg-gradient: radial-gradient(circle at top, #2c2c2c 0%, #141414 100%);
+    --accent-crimson: #E50914;
+    --accent-crimson-hover: #B20710;
+    --text-primary: #FFFFFF;
+    --text-secondary: #B3B3B3;
+    --glass-bg: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.12);
+
+    /* Transitions & Timing */
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: enabled;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-deep);
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    line-height: 1.5;
+}
+
+.app-wrapper {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Header Styling */
+.main-header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.brand-logo {
+    width: 72px;
+    height: 72px;
+    background: var(--accent-crimson);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 2rem;
+    box-shadow: 0 8px 24px rgba(229, 9, 20, 0.3);
+    transform: rotate(-5deg);
+}
+
+.brand-title {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+.brand-subtitle {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+/* Link Matrix Styling */
+.link-matrix {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 60px;
+}
+
+.link-item {
+    text-decoration: none;
+    color: var(--text-primary);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 18px 24px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.icon-box {
+    width: 32px;
+    text-align: center;
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    transition: var(--transition-smooth);
+}
+
+.link-text {
+    flex-grow: 1;
+    text-align: center;
+}
+
+/* Micro-interactions */
+.link-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--accent-crimson);
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+.link-item:hover .icon-box {
+    color: var(--accent-crimson);
+}
+
+.link-item:active {
+    transform: scale(0.98);
+}
+
+/* CTA Highlight */
+.cta-button {
+    background: var(--accent-crimson);
+    border-color: var(--accent-crimson);
+    box-shadow: 0 4px 16px rgba(229, 9, 20, 0.4);
+}
+
+.cta-button .icon-box {
+    color: var(--text-primary);
+}
+
+.cta-button:hover {
+    background: var(--accent-crimson-hover);
+    box-shadow: 0 6px 20px rgba(229, 9, 20, 0.6);
+}
+
+/* Footer */
+.main-footer {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    opacity: 0.6;
+    letter-spacing: 0.5px;
+}
+
+/* Entrance Animations */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.stagger-reveal {
+    opacity: 0;
+    animation: fadeInUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    body { padding: 30px 16px; }
+    .brand-title { font-size: 1.75rem; }
+    .link-item { padding: 16px 20px; font-size: 0.95rem; }
+}
